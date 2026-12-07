@@ -1,6 +1,23 @@
 ﻿using _1stApp;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;
+using static System.Net.Mime.MediaTypeNames;
+
+
+try
+{
+    using var db1 = new SchoolDbContextFactory()
+        .CreateDbContext(Array.Empty<string>());
+
+    db1.Database.Migrate();
+}
+catch (Exception ex)
+{
+   // MessageBox.Show(ex.Message, "Database setup failed");
+    //return;
+}
+
+
 
 
 const string connectionString =
@@ -25,3 +42,9 @@ foreach (var student in students)
 }
 
 Console.ReadKey();
+
+
+//| Step | What it does |
+//|---|---|
+//| `Add-Migration InitialCreate` | Generates C# migration files from the EF Core model. You run this in Visual Studio. |
+//| `db.Database.Migrate()` | Applies pending migrations to SQL Server. The app runs this at startup. |
