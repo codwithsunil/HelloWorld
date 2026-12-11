@@ -11,7 +11,7 @@ using _1stApp;
 namespace _1stApp.Migrations
 {
     [DbContext(typeof(LoanTrainingDB))]
-    [Migration("20261207080240_InitialCreate")]
+    [Migration("20261211105109_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -37,6 +37,10 @@ namespace _1stApp.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MobileNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

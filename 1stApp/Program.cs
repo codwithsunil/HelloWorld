@@ -6,7 +6,7 @@ using static System.Net.Mime.MediaTypeNames;
 
 try
 {
-    using var db1 = new SchoolDbContextFactory()
+    using var db1 = new LoanDbContextFactory()
         .CreateDbContext(Array.Empty<string>());
 
     db1.Database.Migrate();

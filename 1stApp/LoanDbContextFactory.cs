@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-public class SchoolDbContextFactory
+public class LoanDbContextFactory
     : IDesignTimeDbContextFactory<LoanTrainingDB>
 {
     private const string ConnectionString =
