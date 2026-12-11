@@ -12,16 +12,31 @@ var options = new DbContextOptionsBuilder<LoanTrainingDB>()
 
 using var db = new LoanTrainingDB(options);
 
-var customers = CustomerManager.GetAll(db);
+// get the id
+Console.WriteLine("Enter Id");
+int Id = Convert.ToInt32(Console.ReadLine()); // view -> console app 
 
-foreach (var cust in customers)
+//get the name 
+Console.WriteLine("Enter Name ");
+string name = Console.ReadLine(); // view -> console app 
+
+
+// Enter City 
+Console.WriteLine("Enter City");
+string city = Console.ReadLine(); // view -> console app 
+
+// Fill The View Model 
+CustomerViewModel customerViewModel = new CustomerViewModel
 {
-    Console.WriteLine(cust.CustomerName);
-
-}
+    Id = Id,
+    City = city,
+    CustomerName = name
+};
 
 // Ebter the choice 1 ,2 ,3 
+var item = CustomerManager.Update(db, customerViewModel);
 
+Console.WriteLine("New Id =" + item.Id);
 
 //Add 
 //enter first 

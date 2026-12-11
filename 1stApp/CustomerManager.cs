@@ -27,7 +27,7 @@ namespace _1stApp
 
         // proper comemnt //todo 
 
-        public static Customers Update(LoanTrainingDB db, Customers customer)
+        public static CustomerViewModel Update(LoanTrainingDB db, CustomerViewModel customer)
         {
             //update 
             if (customer.Id > 0)
@@ -39,12 +39,19 @@ namespace _1stApp
                     cust.CustomerName = customer.CustomerName;
                     cust.City = customer.City;
                 }
-
-
             }
             else //add 
             {
-                db.Customers.Add(customer);
+
+                int id = GetLastId(db);
+
+                var cust = new Customers
+                {
+                    Id = id,
+                    CustomerName = customer.CustomerName,
+                    City = customer.City,
+                };
+                db.Customers.Add(cust);
                 db.SaveChanges();
 
             }
@@ -68,6 +75,11 @@ namespace _1stApp
                 }
             }
 
+        }
+
+        private static int GetLastId(LoanTrainingDB db)
+        {
+            return db.Customers.Count() + 1;
         }
 
 

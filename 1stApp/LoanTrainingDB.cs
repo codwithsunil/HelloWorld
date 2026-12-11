@@ -18,7 +18,7 @@ namespace _1stApp
         {
         }
 
-        // table 
+        // table  databse -- connected 
         public DbSet<Customers> Customers => Set<Customers>();
 
     }
