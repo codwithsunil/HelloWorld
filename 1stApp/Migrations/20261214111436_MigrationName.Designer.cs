@@ -11,8 +11,8 @@ using _1stApp;
 namespace _1stApp.Migrations
 {
     [DbContext(typeof(LoanTrainingDB))]
-    [Migration("20261211105109_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261214111436_MigrationName")]
+    partial class MigrationName
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,7 +24,7 @@ namespace _1stApp.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("_1stApp.Customers", b =>
+            modelBuilder.Entity("_1stApp.Models.Customer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -38,15 +38,12 @@ namespace _1stApp.Migrations
 
                     b.Property<string>("CustomerName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("MobileNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Name");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Customers");
+                    b.ToTable("CustomerMaster", (string)null);
                 });
 #pragma warning restore 612, 618
         }

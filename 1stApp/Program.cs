@@ -1,50 +1,12 @@
-﻿using _1stApp;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.SqlServer;
-using static System.Net.Mime.MediaTypeNames;
 
+// After changing the model, create a migration in Package Manager Console:
+// Add-Migration MigrationName -Context LoanTrainingDB
 
-try
-{
-    using var db1 = new LoanDbContextFactory()
-        .CreateDbContext(Array.Empty<string>());
+using var db = new LoanDbContextFactory().CreateDbContext(args);
 
-    db1.Database.Migrate();
-}
-catch (Exception ex)
-{
-   // MessageBox.Show(ex.Message, "Database setup failed");
-    //return;
-}
-
-
-
-
-const string connectionString =
-    @"Server=(localdb)\MSSQLLocalDB;Database=LoanTrainingDB;Trusted_Connection=True;TrustServerCertificate=True;";
-
-var options = new DbContextOptionsBuilder<LoanTrainingDB>()
-    .UseSqlServer(connectionString)
-    .Options;
-
-using var db = new LoanTrainingDB(options);
-
-// 
-//db.MyProperty = 12;
-
-var students = db.Customers
-    .OrderBy(student => student.Id)
-    .ToList(); // linq select * from Customers 
-
-foreach (var student in students)
-{
-    Console.WriteLine($"{student.Id} - {student.CustomerName}");
-}
-
-Console.ReadKey();
-
-
-//| Step | What it does |
-//|---|---|
-//| `Add-Migration InitialCreate` | Generates C# migration files from the EF Core model. You run this in Visual Studio. |
-//| `db.Database.Migrate()` | Applies pending migrations to SQL Server. The app runs this at startup. |
+// Migrate connects to SQL Server, creates the database if needed,
+// and applies only migrations that have not already been applied.
+Console.WriteLine("Checking LoanTrainingEFCoreDB for pending migrations...");
+db.Database.Migrate();
+Console.WriteLine("Connected to LoanTrainingEFCoreDB. The database is up to date.");

@@ -1,4 +1,4 @@
-﻿using _1stApp;
+using _1stApp;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
@@ -6,7 +6,7 @@ public class LoanDbContextFactory
     : IDesignTimeDbContextFactory<LoanTrainingDB>
 {
     private const string ConnectionString =
-       @"Server=(localdb)\MSSQLLocalDB;Database=LoanTrainingDB1;Trusted_Connection=True;TrustServerCertificate=True;";
+       @"Server=(localdb)\MSSQLLocalDB;Database=LoanTrainingEFCoreDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
     public LoanTrainingDB CreateDbContext(string[] args)
     {
