@@ -1,7 +1,7 @@
-using _1stApp.Models;
+using LoanManagemet.Database.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace _1stApp
+namespace LoanManagemet.Database
 {
     public class LoanTrainingDB : DbContext
     {

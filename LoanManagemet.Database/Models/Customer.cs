@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace _1stApp.Models;
+namespace LoanManagemet.Database.Models;
 
 // Each entity represents one row in a table.
 public class Customer

@@ -1,4 +1,4 @@
-namespace _1stApp.Models;
+namespace LoanManagemet.Database.Models;
 
 public class Loan
 {

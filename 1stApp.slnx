@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="1stApp/1stApp.csproj" />
+  <Project Path="LoanManagemet.Database/LoanManagemet.Database.csproj" Id="8f554df6-a510-4fc1-ac51-2cc83d276800" />
+  <Project Path="LoanManagemet.Services/LoanManagemet.Services.csproj" Id="c2824bc3-3f29-47a0-825d-9d1f6039fd79" />
 </Solution>

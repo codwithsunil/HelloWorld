@@ -3,31 +3,27 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace _1stApp.Migrations
+namespace LoanManagemet.Database.Migrations
 {
     /// <inheritdoc />
-    public partial class addrelation : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_CustomerMaster",
-                table: "CustomerMaster");
-
-            migrationBuilder.RenameTable(
-                name: "CustomerMaster",
-                newName: "Customers");
-
-            migrationBuilder.RenameColumn(
-                name: "Name",
-                table: "Customers",
-                newName: "CustomerName");
-
-            migrationBuilder.AddPrimaryKey(
-                name: "PK_Customers",
-                table: "Customers",
-                column: "Id");
+            migrationBuilder.CreateTable(
+                name: "Customers",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CustomerName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    City = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Customers", x => x.Id);
+                });
 
             migrationBuilder.CreateTable(
                 name: "CustomerProfiles",
@@ -92,23 +88,8 @@ namespace _1stApp.Migrations
             migrationBuilder.DropTable(
                 name: "Loans");
 
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_Customers",
-                table: "Customers");
-
-            migrationBuilder.RenameTable(
-                name: "Customers",
-                newName: "CustomerMaster");
-
-            migrationBuilder.RenameColumn(
-                name: "CustomerName",
-                table: "CustomerMaster",
-                newName: "Name");
-
-            migrationBuilder.AddPrimaryKey(
-                name: "PK_CustomerMaster",
-                table: "CustomerMaster",
-                column: "Id");
+            migrationBuilder.DropTable(
+                name: "Customers");
         }
     }
 }

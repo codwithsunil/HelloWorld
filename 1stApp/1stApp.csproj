@@ -17,4 +17,9 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\LoanManagemet.Database\LoanManagemet.Database.csproj" />
+    <ProjectReference Include="..\LoanManagemet.Services\LoanManagemet.Services.csproj" />
+  </ItemGroup>
+
 </Project>
