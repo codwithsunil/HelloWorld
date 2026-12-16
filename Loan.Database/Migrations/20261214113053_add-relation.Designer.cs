@@ -13,7 +13,7 @@ namespace _1stApp.Migrations
 {
     [DbContext(typeof(LoanTrainingDB))]
     [Migration("20261214113053_add-relation")]
-    partial class addrelation
+    partial class AddRelation
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

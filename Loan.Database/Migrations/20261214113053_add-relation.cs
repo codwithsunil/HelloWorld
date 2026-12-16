@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace _1stApp.Migrations
 {
     /// <inheritdoc />
-    public partial class addrelation : Migration
+    public partial class AddRelation : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

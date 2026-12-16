@@ -1,12 +1,26 @@
-using Microsoft.EntityFrameworkCore;
+using LoanTraining.Business;
+using System.Globalization;
 
-// After changing the model, create a migration in Package Manager Console:
-// Add-Migration MigrationName -Context LoanTrainingDB
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+var india = CultureInfo.GetCultureInfo("en-IN");
+var service = new LoanService();
 
-using var db = new LoanDbContextFactory().CreateDbContext(args);
-
-// Migrate connects to SQL Server, creates the database if needed,
-// and applies only migrations that have not already been applied.
 Console.WriteLine("Checking LoanTrainingEFCoreDB for pending migrations...");
-db.Database.Migrate();
-Console.WriteLine("Connected to LoanTrainingEFCoreDB. The database is up to date.");
+service.Initialize();
+Console.WriteLine("Database is up to date.");
+
+// The UI formats results. It does not query SQL Server or calculate totals.
+var summaries = service.GetCustomerSummaries();
+Console.WriteLine("\nCustomer | Loans | Total principal");
+foreach (var summary in summaries)
+{
+    Console.WriteLine($"{summary.Name} | {summary.LoanCount} | {summary.TotalPrincipal.ToString("C2", india)}");
+}
+
+if (summaries.Count == 0)
+    Console.WriteLine("No customers in the database yet.");
+
+// Show the same calculation even when the training database is empty.
+var example = service.CalculateSummary("Rahul", [12000m, 6000m]);
+Console.WriteLine("\nClassroom example (not saved)");
+Console.WriteLine($"{example.Name} has {example.LoanCount} loans totalling {example.TotalPrincipal.ToString("C2", india)}.");
