@@ -1,3 +1,4 @@
+using LoanManagemet.Services;
 using Microsoft.EntityFrameworkCore;
 
 // After changing the model, create a migration in Package Manager Console:
@@ -10,3 +11,13 @@ using var db = new LoanDbContextFactory().CreateDbContext(args);
 Console.WriteLine("Checking LoanTrainingEFCoreDB for pending migrations...");
 db.Database.Migrate();
 Console.WriteLine("Connected to LoanTrainingEFCoreDB. The database is up to date.");
+
+
+LoanManager loanManager= new LoanManager();
+
+var loans = loanManager.GetCustomersWithLoans();
+
+foreach (var item in loans)
+{
+    Console.WriteLine(item.CustomerName);
+}
