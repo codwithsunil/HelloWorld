@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" PrivateAssets="all" />
     <ProjectReference Include="..\Loan.Business\Loan.Business.csproj" />
   </ItemGroup>
 

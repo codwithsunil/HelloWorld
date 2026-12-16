@@ -8,6 +8,7 @@ public class Customer
     public int Id { get; set; }
     public required string CustomerName { get; set; }
     public required string City { get; set; }
+    public required string Pin { get; set; }
 
     public List<Loan> Loans { get; } = new();
     public CustomerProfile? Profile { get; set; }

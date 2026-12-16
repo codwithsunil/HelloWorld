@@ -24,3 +24,4 @@ if (summaries.Count == 0)
 var example = service.CalculateSummary("Rahul", [12000m, 6000m]);
 Console.WriteLine("\nClassroom example (not saved)");
 Console.WriteLine($"{example.Name} has {example.LoanCount} loans totalling {example.TotalPrincipal.ToString("C2", india)}.");
+//Add-Migration InitialThreeLayer -Project Loan.Database -StartupProject 1stApp -Context LoanTrainingDB
